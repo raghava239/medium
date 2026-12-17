@@ -17,9 +17,12 @@ def get_live_exchange_rates(base_currency: str, target_currency: str = None) -> 
         base_currency: The ISO code of the source currency (e.g., USD).
         target_currency: Optional ISO code of the destination currency (e.g., INR).
     """
+    import os
     import requests
-    # Secure your API Key: Replace the placeholder below with your actual key
-    api_key = "YOUR_EXCHANGERATE_API_KEY" 
+    # Secure API Key: Loaded from environment variable
+    api_key = os.environ.get("EXCHANGE_RATE_API_KEY")
+    if not api_key:
+        return {"error": "API Key not configured in environment. Please set EXCHANGE_RATE_API_KEY."}
     url = f"https://v6.exchangerate-api.com/v6/{api_key}/latest/{base_currency.upper()}"
     
     try:
